@@ -1,5 +1,5 @@
 /* 원칙: 상자·그림자·알약 버튼을 쓰지 않는다. 사진이 카드이고, 구분은 여백과 가는 선으로 한다. */
-.dest{--accent:#0b5f8a;--ink:#111;--sub:#5f6368;--hair:#e4e4e4;background:#fff;color:var(--ink);padding-bottom:56px}
+.dest{--accent:#1d6e70;--ink:#111;--sub:#5f6368;--hair:#e4e4e4;background:#fff;color:var(--ink);padding-bottom:56px}
 .wrap{max-width:1160px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
 .crumbs{padding-top:24px;font-size:14px;color:var(--sub)}
 .crumbs a:hover{text-decoration:underline}
