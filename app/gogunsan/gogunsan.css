@@ -1,0 +1,26 @@
+.gogunsan{width:min(100%,1536px);margin:0 auto;padding:clamp(20px,3vw,44px) clamp(16px,4vw,68px) 56px}
+.gogunsan__head{max-width:760px;margin-bottom:clamp(16px,2.4vw,28px)}
+.gogunsan__kicker{display:block;font-size:12px;letter-spacing:.14em;color:var(--muted);margin-bottom:10px}
+.gogunsan__head h1{margin:0 0 12px;font-size:clamp(28px,4vw,48px);line-height:1.18;letter-spacing:-.04em;font-weight:700}
+.gogunsan__head h1 em{font-style:normal;color:#1f6f8b}
+.gogunsan__head p{margin:0;color:#4b5254;font-size:clamp(14px,1.4vw,16px);line-height:1.7}
+
+.g3d__stage{position:relative;width:100%;height:clamp(420px,68vh,760px);border-radius:14px;overflow:hidden;background:#0d2a36;box-shadow:0 18px 40px rgba(13,42,54,.18)}
+.g3d__frame{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+.g3d__loading{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#cfe3ea;font-size:14px;pointer-events:none}
+.g3d__caption{position:absolute;left:16px;bottom:44px;max-width:calc(100% - 32px);display:flex;flex-direction:column;gap:2px;padding:12px 16px;border-radius:10px;background:rgba(253,251,248,.92);backdrop-filter:blur(6px);pointer-events:none}
+.g3d__caption strong{font-size:18px;letter-spacing:-.03em}
+.g3d__caption span{font-size:13px;color:#4b5254}
+
+.g3d__islands{display:flex;gap:8px;margin-top:14px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.g3d__islands::-webkit-scrollbar{display:none}
+.g3d__islands button{flex:none;border:1px solid var(--line);background:#fffdf9;color:var(--ink);border-radius:999px;padding:10px 16px;font-size:14px;font-weight:600;letter-spacing:-.02em;transition:background .15s,color .15s,border-color .15s}
+.g3d__islands button:hover{border-color:#b9c9cf}
+.g3d__islands button.is-active{background:#16242c;color:#fdfbf8;border-color:#16242c}
+.g3d__credit{margin:12px 0 0;font-size:12px;color:var(--muted)}
+
+@media(max-width:860px){
+  .g3d__stage{height:calc(100svh - 230px);min-height:380px;border-radius:10px}
+  .g3d__caption{left:10px;top:10px;bottom:auto;max-width:calc(100% - 80px);padding:10px 12px}
+  .g3d__caption strong{font-size:16px}
+}
