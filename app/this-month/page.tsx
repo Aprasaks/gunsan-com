@@ -14,18 +14,10 @@ export default function ThisMonthPage() {
       <Header />
       <main id="main-content" className="section-page">
         <header className="section-page__head">
-          <h1>이번 달 군산</h1>
-          <p>지금 가면 볼 수 있는 것만 모읍니다. 축제·행사는 날짜를 확인한 것만 올립니다.</p>
+          <h1>{now}월의 군산</h1>
+          <p>축제, 행사, 계절 풍경</p>
         </header>
-        <div className="month-tabs" aria-label="월">
-          {Array.from({ length: 12 }, (_, i) => ((now - 1 + i) % 12) + 1).map(m => (
-            <span key={m} className={m === now ? "now" : undefined}>{m}월</span>
-          ))}
-        </div>
-        <div className="split">
-          <section className="block"><h2>축제 · 행사</h2><p className="empty">확인된 일정이 아직 없습니다.</p></section>
-          <section className="block"><h2>이 계절에 볼 것</h2><p className="empty">직접 다녀와서 채웁니다.</p></section>
-        </div>
+        <p className="empty">아직 올라온 소식이 없습니다.</p>
       </main>
       <Footer />
     </>

@@ -14,9 +14,9 @@ export default function EatPage() {
       <main id="main-content" className="section-page">
         <header className="section-page__head">
           <h1>먹고 자기</h1>
-          <p>직접 가 본 곳만 싣습니다. 광고나 협찬으로 순서가 바뀌지 않습니다.</p>
+          <p>식당, 카페, 시장, 숙소</p>
         </header>
-        <PlaceList items={places} kinds={["eat", "cafe", "market", "stay"]} empty="직접 가 본 곳부터 채웁니다." />
+        <PlaceList items={places} kinds={["eat", "cafe", "market", "stay"]} />
       </main>
       <Footer />
     </>

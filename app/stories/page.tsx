@@ -15,18 +15,9 @@ export default function StoriesPage() {
       <main id="main-content" className="section-page">
         <header className="section-page__head">
           <h1>이야기</h1>
-          <p>직접 다녀온 방문기, 그리고 허락받고 싣는 후기입니다.</p>
+          <p>방문기와 후기</p>
         </header>
-        <div className="split">
-          <section className="block">
-            <h2>방문기</h2>
-            <p className="empty">첫 방문기를 준비하고 있습니다.</p>
-          </section>
-          <section className="block">
-            <h2>후기</h2>
-            <p className="empty">허락받은 후기만 싣습니다. 아직 등록된 후기가 없습니다.</p>
-          </section>
-        </div>
+        <p className="empty">아직 올라온 이야기가 없습니다.</p>
       </main>
       <Footer />
     </>

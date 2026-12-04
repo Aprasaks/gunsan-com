@@ -13,11 +13,11 @@ export default function GuidePage() {
       <main id="main-content" className="section-page">
         <header className="section-page__head">
           <h1>여행 준비</h1>
-          <p>여기저기 흩어진 실용 정보를 한곳에 모읍니다.</p>
+          <p>군산 가는 길부터 화장실까지</p>
         </header>
         <ul className="guide-grid">
           {guideTopics.map(t => (
-            <li key={t.id} id={t.id}><strong>{t.title}</strong><span>{t.desc}</span><em>확인 중</em></li>
+            <li key={t.id} id={t.id}><strong>{t.title}</strong><span>{t.desc}</span></li>
           ))}
         </ul>
         <p className="note">공식 안내는 <a href="https://www.gunsan.go.kr/tour" target="_blank" rel="noopener noreferrer">군산시 문화관광</a>에서도 볼 수 있습니다.</p>

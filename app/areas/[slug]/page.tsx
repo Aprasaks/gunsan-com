@@ -25,7 +25,7 @@ export default async function AreaPage({ params }: Props) {
   return (
     <>
       <Header />
-      <DestinationPage title={area.name} subtitle={parent ? `${parent.name}의 섬` : "군산"} area={area} />
+      <DestinationPage title={area.name} subtitle={parent ? `${parent.name}의 섬` : ""} area={area} />
       <Footer />
     </>
   );

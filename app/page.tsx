@@ -9,7 +9,7 @@ export default function Home() {
   return (
     <>
       <Header />
-      <DestinationPage title="군산" subtitle="원도심 근대 거리부터 고군산군도까지, 직접 다녀온 군산 여행 안내" />
+      <DestinationPage title="군산" subtitle="원도심부터 고군산군도까지" />
       <Footer />
     </>
   );
