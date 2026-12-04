@@ -1,18 +1,33 @@
+import { business } from "@/lib/site";
+
 const links = [
   ["지역", "/areas"], ["먹고 자기", "/eat"], ["코스", "/courses"],
   ["이번 달", "/this-month"], ["여행 준비", "/guide"], ["이야기", "/stories"],
 ];
 
 export default function Footer() {
+  const info = [
+    ["상호", business.name],
+    ["대표", business.owner],
+    ["사업자등록번호", business.regNo],
+    ["이메일", business.email],
+  ].filter(([, v]) => v);
+  const year = new Date().getFullYear();
+
   return (
     <footer className="site-footer">
       <div className="site-footer__inner">
-        <div>
-          <strong className="site-footer__brand">군산닷컴</strong>
-          <p>직접 다녀와 확인한 것만 싣는 비영리 군산 여행 안내</p>
+        <div className="site-footer__top">
+          <a href="/" className="site-footer__brand">군산닷컴</a>
+          <nav aria-label="바닥 메뉴">{links.map(([l, h]) => <a key={h} href={h}>{l}</a>)}</nav>
         </div>
-        <nav aria-label="바닥 메뉴">{links.map(([l, h]) => <a key={h} href={h}>{l}</a>)}</nav>
-        <p className="site-footer__small">3D 지도: 국토교통부 브이월드(공공누리 제1유형) · 공식 관광 안내는 <a href="https://www.gunsan.go.kr/tour" target="_blank" rel="noopener noreferrer">군산시 문화관광</a></p>
+        <p className="site-footer__about">직접 다녀와 확인한 것만 싣는 군산 여행 안내입니다.</p>
+        <dl className="site-footer__biz">
+          {info.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
+        </dl>
+        <div className="site-footer__bottom">
+          <span>© {business.since === year ? year : `${business.since}–${year}`} {business.name}</span>
+        </div>
       </div>
     </footer>
   );
