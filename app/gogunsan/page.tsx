@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import Header from "@/components/Header";
+import Footer from "@/components/Footer";
 import GogunsanMap3D from "@/components/GogunsanMap3D";
 import "./gogunsan.css";
 
 export const metadata: Metadata = {
-  title: "고군산군도 3D로 둘러보기 | GUNSAN.COM",
+  title: "고군산군도 3D로 둘러보기",
   description: "선유도, 장자도, 대장도, 무녀도, 신시도, 말도. 고군산군도의 섬들을 3D 지도로 미리 둘러보세요.",
 };
 
@@ -20,6 +21,7 @@ export default function GogunsanPage() {
         </header>
         <GogunsanMap3D />
       </main>
+      <Footer />
     </>
   );
 }

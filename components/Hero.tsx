@@ -19,7 +19,7 @@ export default function Hero() {
         </div>
         <div className="hero__foot">
           <span>01 <span aria-hidden="true">/</span> 01</span>
-          <span>GUNSAN.COM · 관광생생통</span>
+          <span>군산닷컴</span>
         </div>
       </div>
       <p className="hero__image-note">임시 콘셉트 비주얼 · 실제 군산 현장 사진으로 교체 예정</p>

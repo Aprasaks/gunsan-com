@@ -14,7 +14,7 @@ export default function RecommendPage() {
       <Header />
       <main id="main-content" className="edition">
         <nav className="edition-breadcrumb" aria-label="현재 위치">
-          <a href="/">관광생생통</a><span aria-hidden="true">/</span><span aria-current="page">나에게 맞는 여행</span>
+          <a href="/">군산닷컴</a><span aria-hidden="true">/</span><span aria-current="page">나에게 맞는 여행</span>
           <span className="edition-breadcrumb__issue">GUNSAN.COM · TRAVEL GUIDE 001</span>
         </nav>
         <header className="edition-hero">

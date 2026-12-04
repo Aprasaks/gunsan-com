@@ -1,11 +1,15 @@
 "use client";
 
-import { FormEvent, MouseEvent, useEffect, useRef, useState } from "react";
+import { FormEvent, useEffect, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
 
-const items = [
-  { label: "관광생생통", href: "/", current: true },
-  { label: "지역생생통", href: "/local", current: false },
-  { label: "군산 이야기", href: "/stories", current: false },
+const menu = [
+  { label: "지역", href: "/areas" },
+  { label: "먹고 자기", href: "/eat" },
+  { label: "코스", href: "/courses" },
+  { label: "이번 달", href: "/this-month" },
+  { label: "여행 준비", href: "/guide" },
+  { label: "이야기", href: "/stories" },
 ] as const;
 
 function SearchIcon() {
@@ -22,6 +26,8 @@ export default function Header() {
   const [notice, setNotice] = useState("");
   const openButton = useRef<HTMLButtonElement>(null);
   const closeButton = useRef<HTMLButtonElement>(null);
+  const pathname = usePathname() ?? "/";
+  const items = menu.map(item => ({ ...item, current: pathname === item.href || pathname.startsWith(item.href + "/") }));
 
   useEffect(() => {
     if (!open) return;
@@ -48,31 +54,18 @@ export default function Header() {
     setOpen(false);
   }
 
-  function navigate(event: MouseEvent<HTMLAnchorElement>, href: string) {
-    if (href === "/") {
-      setOpen(false);
-      return;
-    }
-    event.preventDefault();
-    setOpen(false);
-    setNotice(href === "/local"
-      ? "지역생생통은 다음 단계에서 준비합니다."
-      : "군산 이야기는 콘텐츠 등록 후 열립니다.");
-  }
-
   return (
     <>
       <header className="site-header">
         <div className="site-header__inner">
-          <a className="brand" href="/" aria-label="군산닷컴 관광생생통 홈">
-            <img src="/brand/gunsan-wordmark.svg" width="370" height="82" alt="GUNSAN.COM — 군산, 그 이상의 여행" />
+          <a className="brand" href="/" aria-label="군산닷컴 홈">
+            <img src="/brand/gunsan-wordmark.svg" width="370" height="82" alt="군산닷컴" />
           </a>
           <nav className="desktop-nav" aria-label="주 메뉴">
             {items.map(item => (
               <a key={item.href} href={item.href}
                 className={item.current ? "desktop-nav__link desktop-nav__link--active" : "desktop-nav__link"}
-                aria-current={item.current ? "page" : undefined}
-                onClick={event => navigate(event, item.href)}>
+                aria-current={item.current ? "page" : undefined}>
                 {item.label}
               </a>
             ))}
@@ -98,7 +91,7 @@ export default function Header() {
           <button type="button" className="mobile-navigation-backdrop" aria-label="메뉴 닫기" onClick={() => setOpen(false)} />
           <section id="mobile-navigation" className="mobile-navigation" role="dialog" aria-modal="true" aria-label="전체 메뉴">
             <div className="mobile-navigation__head">
-              <img src="/brand/gunsan-wordmark.svg" width="370" height="82" alt="GUNSAN.COM — 군산, 그 이상의 여행" />
+              <img src="/brand/gunsan-wordmark.svg" width="370" height="82" alt="군산닷컴" />
               <button type="button" className="mobile-navigation__close" ref={closeButton}
                 aria-label="메뉴 닫기"
                 onClick={() => { setOpen(false); openButton.current?.focus(); }}>
@@ -110,7 +103,7 @@ export default function Header() {
             <nav className="mobile-navigation__links" aria-label="모바일 주 메뉴">
               {items.map(item => (
                 <a key={item.href} href={item.href} aria-current={item.current ? "page" : undefined}
-                  onClick={event => navigate(event, item.href)}>
+                  onClick={() => setOpen(false)}>
                   <span>{item.label}</span><span className="mobile-navigation__chevron" aria-hidden="true">›</span>
                 </a>
               ))}

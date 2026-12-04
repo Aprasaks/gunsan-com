@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "군산닷컴 | 관광생생통",
-  description: "직접 다녀온 진짜 군산의 이야기. 군산닷컴 관광생생통.",
+  title: { default: "군산닷컴", template: "%s | 군산닷컴" },
+  description: "직접 다녀온 진짜 군산의 이야기. 군산닷컴.",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
