@@ -37,3 +37,21 @@
 .island-card::before{transition:filter .2s ease}
 .island-card:hover::before{filter:brightness(.9)}
 .section-page>.empty{padding-top:8px;border-top:1px solid var(--hair);padding-top:20px}
+
+/* 공식 자료 표 (주차장 등) */
+.crumbs-plain{font-size:14px;color:var(--sub);margin-bottom:6px}.crumbs-plain a:hover{text-decoration:underline}
+.source{margin:0 0 20px;font-size:14px;line-height:1.6;color:var(--sub)}.source a{text-decoration:underline;text-underline-offset:3px}
+.guide-link{font-size:14px;color:#1d6e70;font-weight:600;white-space:nowrap}.guide-link:hover{text-decoration:underline}
+.jump{display:flex;flex-wrap:wrap;gap:6px 22px;padding:12px 0;border-top:2px solid #111;border-bottom:1px solid var(--hair);font-size:15px}
+.jump a:hover{color:#1d6e70}.jump span{color:var(--sub);font-size:13px}
+.park-sec{padding-top:40px}
+.park-sec h2{display:flex;align-items:baseline;gap:8px;margin:0 0 10px;font-size:22px;font-weight:800;letter-spacing:-.03em}
+.park-sec h2 span{font-size:14px;font-weight:500;color:var(--sub)}
+.park{width:100%;border-collapse:collapse;font-size:15px}
+.park th{white-space:nowrap;text-align:left;font-size:13px;font-weight:600;color:var(--sub);padding:8px 10px 8px 0;border-bottom:1px solid #111}
+.park td{padding:11px 10px 11px 0;border-bottom:1px solid var(--hair);vertical-align:top;white-space:nowrap}
+.park td:first-child{white-space:normal;width:100%}
+.park td strong{display:block;font-weight:600}.park td small{font-size:13px;color:var(--sub)}
+.park td.paid{color:#b3261e;font-weight:600}
+.park td a{color:#1d6e70;font-size:14px}.park td a:hover{text-decoration:underline}
+@media (max-width:560px){.park th:nth-child(4),.park td:nth-child(4){display:none}.park{font-size:14px}}
