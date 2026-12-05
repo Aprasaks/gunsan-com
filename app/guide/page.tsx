@@ -20,6 +20,8 @@ export default function GuidePage() {
           {guideTopics.map(t => (
             <li key={t.id} id={t.id}><strong>{t.title}</strong><span>{t.desc}</span>
               {t.id === "parking" && <a className="guide-link" href="/guide/parking">공영주차장 {parking.length}곳 ›</a>}
+              {t.id === "getting-around" && <a className="guide-link" href="/guide/gogunsan">고군산군도 가는 법 ›</a>}
+              {t.id === "ferry" && <a className="guide-link" href="/guide/ferry">항로 · 예매 ›</a>}
             </li>
           ))}
         </ul>

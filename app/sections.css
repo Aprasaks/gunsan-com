@@ -55,3 +55,7 @@
 .park td.paid{color:#b3261e;font-weight:600}
 .park td a{color:#1d6e70;font-size:14px}.park td a:hover{text-decoration:underline}
 @media (max-width:560px){.park th:nth-child(4),.park td:nth-child(4){display:none}.park{font-size:14px}}
+.about{margin:0;padding-left:18px;font-size:16px;line-height:1.8;color:#2b2b2b}.about li+li{margin-top:4px}
+.section-page .facts{margin:0;border-top:1px solid var(--hair)}.section-page .facts div{display:grid;grid-template-columns:160px 1fr;gap:12px;padding:13px 0;border-bottom:1px solid var(--hair);font-size:15px}.section-page .facts dt{font-weight:700}.section-page .facts dd{margin:0;color:var(--sub)}
+.section-page .about a{color:#1d6e70;text-decoration:underline;text-underline-offset:3px}
+@media (max-width:560px){.section-page .facts div{grid-template-columns:1fr;gap:2px}}

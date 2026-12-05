@@ -1,5 +1,6 @@
 // 군산닷컴의 중심: 장소를 한 번만 등록하면 지역·먹고 자기·코스·지도에 저절로 나타납니다.
-// 규칙: 직접 가서 확인한 것만 싣고, 확인한 날짜(checkedAt)를 꼭 남깁니다.
+// 규칙: 직접 가서 확인한 것은 확인한 날짜(checkedAt)를, 공식 자료에서 옮긴 것은 출처(source)를 꼭 남깁니다.
+// 둘 중 하나는 반드시 있어야 하고, 화면에서도 둘을 구분해 보여 줍니다.
 
 export type Area = {
   slug: string;
@@ -23,8 +24,13 @@ export type Place = {
   hours?: string;       // 운영시간·휴무
   price?: string;       // 요금
   facility?: string;    // 화장실·편의
-  checkedAt: string;    // 필수
+  about?: string[];     // 알아 둘 점 (사실만, 우리 말로 다시 씀)
+  checkedAt?: string;   // 직접 확인한 날
+  source?: Source;      // 공식 자료 출처
 };
+
+// 공식 자료 출처: 기관 이름, 원문 주소, 우리가 원문을 본 날
+export type Source = { name: string; url: string; seenAt: string };
 
 export const kindLabel: Record<PlaceKind, string> = {
   see: "볼거리", eat: "먹을 곳", cafe: "카페", market: "시장", stay: "잘 곳",
@@ -32,7 +38,7 @@ export const kindLabel: Record<PlaceKind, string> = {
 
 export const areas: Area[] = [
   { slug: "wondosim", name: "원도심" },
-  { slug: "gogunsan", name: "고군산군도" },
+  { slug: "gogunsan", name: "고군산군도", intro: "유인도 16개와 무인도 47개가 모인 섬 무리입니다. 신시도에서 무녀도, 선유도, 장자도까지는 다리로 이어져 차로 들어갈 수 있고, 그 바깥 섬들은 장자도 선착장에서 배를 탑니다." },
   { slug: "sinsido", name: "신시도", parent: "gogunsan" },
   { slug: "munyeodo", name: "무녀도", parent: "gogunsan" },
   { slug: "seonyudo", name: "선유도", parent: "gogunsan" },
@@ -42,8 +48,10 @@ export const areas: Area[] = [
   { slug: "saemangeum", name: "새만금" },
 ];
 
-// 직접 다녀와 확인한 장소만 여기에 추가합니다.
-export const places: Place[] = [];
+// 직접 다녀와 확인한 장소는 verifiedPlaces 에, 공식 자료 장소는 lib/public-data/places.ts 에 둡니다.
+import { officialPlaces } from "./public-data/places";
+const verifiedPlaces: Place[] = [];
+export const places: Place[] = [...verifiedPlaces, ...officialPlaces];
 
 // 6개월이 지난 정보는 "다시 확인 필요"로 표시합니다.
 export const STALE_DAYS = 183;
