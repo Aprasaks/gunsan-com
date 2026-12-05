@@ -1,11 +1,17 @@
 /* 원칙: 상자·그림자·알약 버튼을 쓰지 않는다. 사진이 카드이고, 구분은 여백과 가는 선으로 한다. */
 .dest{--accent:#1d6e70;--ink:#111;--sub:#5f6368;--hair:#e4e4e4;background:#fff;color:var(--ink);padding-bottom:56px}
 .wrap{max-width:1160px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
-.crumbs{padding-top:24px;font-size:14px;color:var(--sub)}
+/* 첫 화면 사진. 글자는 사진 위 왼쪽 아래, 아래쪽만 살짝 어둡게 해서 흰 글씨를 읽히게 합니다. */
+.hero{position:relative;display:flex;align-items:flex-end;min-height:clamp(320px,52vh,560px);background:#171917;color:#fff;overflow:hidden}
+.hero--home{min-height:clamp(440px,78svh,860px)}
+.hero__img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 58%}
+.hero:not(.hero--empty)::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.55),rgba(0,0,0,0) 55%)}
+.hero__text{position:relative;z-index:1;width:100%;padding-bottom:clamp(28px,5vw,56px)}
+.crumbs{margin-bottom:10px;font-size:14px;color:rgba(255,255,255,.8)}
 .crumbs a:hover{text-decoration:underline}
-.dest-title{margin:8px 0 4px;font-size:clamp(36px,5.4vw,56px);font-weight:800;letter-spacing:-.04em;line-height:1.1}
-.dest-sub{margin:0 0 24px;font-size:clamp(16px,1.8vw,19px);color:var(--sub)}
-.hero-ph{height:clamp(220px,40vw,500px);background:#dcdedf}
+.dest-title{margin:0;font-size:clamp(44px,7vw,88px);font-weight:800;letter-spacing:-.04em;line-height:1.05}
+.hero:not(.hero--home) .dest-title{font-size:clamp(36px,5.4vw,60px)}
+.dest-sub{margin:10px 0 0;font-size:clamp(16px,1.9vw,21px);color:rgba(255,255,255,.85)}
 .tabs{position:sticky;top:0;z-index:15;background:#fff;border-bottom:1px solid var(--hair)}
 .tabs .wrap{display:flex;gap:26px;overflow-x:auto;scrollbar-width:none}
 .tabs a{flex:none;padding:15px 0 13px;font-size:15px;color:var(--sub);border-bottom:2px solid transparent}
