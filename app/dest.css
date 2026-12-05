@@ -66,3 +66,20 @@
 /* 호버는 하나로: 사진이 살짝 어두워지고 제목에 밑줄 */
 .item .ph{transition:filter .2s ease}
 .item:hover .ph{filter:brightness(.9)}
+
+/* 홈 안내판 */
+.home .sec{padding-top:56px}
+.grid--4{grid-template-columns:repeat(4,1fr)}
+.feature{position:relative;display:block;color:#fff}
+.feature .ph{border-radius:4px}
+.feature__text{position:absolute;left:0;right:0;bottom:0;padding:clamp(18px,3vw,32px);background:linear-gradient(to top,rgba(0,0,0,.5),rgba(0,0,0,0));border-radius:0 0 4px 4px}
+.feature .ph--empty+.feature__text{background:none;color:var(--ink)}
+.feature h2{margin:0;font-size:clamp(24px,3vw,34px);font-weight:800;letter-spacing:-.03em}
+.feature span{font-size:15px;opacity:.85}
+.feature:hover h2{text-decoration:underline;text-underline-offset:4px}
+.guide-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:0 28px}
+.guide-list a{display:block;padding:14px 0;border-top:1px solid var(--hair)}
+.guide-list strong{display:block;font-size:16px}
+.guide-list span{font-size:14px;color:var(--sub)}
+.guide-list a:hover strong{color:var(--accent)}
+@media (max-width:800px){.grid--4{grid-template-columns:repeat(2,1fr)}.guide-list{grid-template-columns:1fr}}

@@ -1,5 +1,6 @@
 import { areas, childAreas, guideTopics, kindLabel, places, placesIn, relativeDay, reportsIn, topAreas, type Area } from "@/lib/data";
 import CheckedDate from "@/components/CheckedDate";
+import HomeSections from "@/components/home/HomeSections";
 
 type Props = { title: string; subtitle: string; area?: Area; photo?: string; photoSmall?: string };
 
@@ -27,8 +28,8 @@ export default function DestinationPage({ title, subtitle, area, photo, photoSma
     ["eat", "먹고 자기", food.length > 0],
   ] as const).filter(([, , show]) => show);
 
-  return (
-    <main id="main-content" className="dest">
+  const hero = (
+    <>
       {/* 첫 화면: 화면 폭 전체를 사진 한 장이 채우고, 제목은 사진 위 왼쪽 아래에 얹습니다.
           사진이 없으면 먹색 바탕만 깔립니다(직접 찍은 사진만 씁니다). */}
       <section className={`hero${area ? "" : " hero--home"}${photo ? "" : " hero--empty"}`}>
@@ -44,6 +45,15 @@ export default function DestinationPage({ title, subtitle, area, photo, photoSma
           {subtitle && <p className="dest-sub">{subtitle}</p>}
         </div>
       </section>
+    </>
+  );
+
+  // 홈은 지역 페이지와 달리 사진 위주의 안내판(지역 · 이번 달 · 코스 · 먹고 자기 · 여행 준비)을 보여 줍니다.
+  if (!area) return <main id="main-content" className="dest">{hero}<HomeSections /></main>;
+
+  return (
+    <main id="main-content" className="dest">
+      {hero}
 
       {tabs.length > 1 && (
         <nav className="tabs" aria-label="페이지 안 메뉴">
