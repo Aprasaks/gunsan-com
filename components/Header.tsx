@@ -58,8 +58,9 @@ export default function Header() {
     <>
       <header className="site-header">
         <div className="site-header__inner">
-          <a className="brand" href="/" aria-label="군산.com 홈">
-            <img src="/brand/logo.webp" width="606" height="144" alt="군산.com" />
+          <a className="brand" href="/" aria-label="군산닷컴 홈">
+            <img src="/brand/symbol.webp" width="355" height="144" alt="" />
+            <span className="brand__name">군산닷컴</span>
           </a>
           <nav className="desktop-nav" aria-label="주 메뉴">
             {items.map(item => (
@@ -91,7 +92,10 @@ export default function Header() {
           <button type="button" className="mobile-navigation-backdrop" aria-label="메뉴 닫기" onClick={() => setOpen(false)} />
           <section id="mobile-navigation" className="mobile-navigation" role="dialog" aria-modal="true" aria-label="전체 메뉴">
             <div className="mobile-navigation__head">
-              <img src="/brand/logo.webp" width="606" height="144" alt="군산.com" />
+              <a className="brand" href="/" aria-label="군산닷컴 홈">
+                <img src="/brand/symbol.webp" width="355" height="144" alt="" />
+                <span className="brand__name">군산닷컴</span>
+              </a>
               <button type="button" className="mobile-navigation__close" ref={closeButton}
                 aria-label="메뉴 닫기"
                 onClick={() => { setOpen(false); openButton.current?.focus(); }}>
