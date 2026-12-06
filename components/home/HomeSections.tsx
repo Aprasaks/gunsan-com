@@ -1,22 +1,8 @@
-import fs from "node:fs";
-import path from "node:path";
 import { childAreas, guideTopics, relativeDay, reportsIn, topAreas } from "@/lib/data";
+import { areaPhoto, photos, type Photo } from "@/lib/photos";
+import Pic from "@/components/Pic";
 
-// 홈 첫 화면 아래. 사진은 public/photos/home/<이름>.webp 에 파일을 넣으면 저절로 붙고,
-// 없으면 회색 자리만 보입니다. 장소 정보는 lib/data.ts 한 곳에서만 옵니다.
-function pic(name: string) {
-  const rel = `/photos/home/${name}.webp`;
-  return fs.existsSync(path.join(process.cwd(), "public", rel)) ? rel : undefined;
-}
-
-function Photo({ name, label, ratio }: { name: string; label: string; ratio?: string }) {
-  const src = pic(name);
-  const style = ratio ? { aspectRatio: ratio } : undefined;
-  return src
-    ? <img className="ph" src={src} alt={label} loading="lazy" style={style} />
-    : <div className="ph ph--empty" role="img" aria-label={`${label} 사진 준비 중`} style={style} />;
-}
-
+// 홈 첫 화면 아래 안내판. 사진은 lib/photos.ts 한 곳에서 오고, 모두 출처를 밝힙니다.
 // 지역 한 줄 소개(사실만). 섬이 딸린 지역은 섬 이름을 그대로 보여 줍니다.
 const areaLine: Record<string, string> = {
   wondosim: "근대 건물과 골목, 시장",
@@ -24,17 +10,18 @@ const areaLine: Record<string, string> = {
   saemangeum: "새만금방조제와 바다",
 };
 
-const courses = [
-  { name: "course-half", title: "반나절", sub: "서너 시간, 한 지역" },
-  { name: "course-day", title: "하루", sub: "아침부터 저녁까지" },
-  { name: "course-overnight", title: "1박 2일", sub: "섬과 원도심을 함께" },
+const courses: { name: string; title: string; sub: string; photo: Photo }[] = [
+  { name: "half", title: "반나절", sub: "원도심 근대 건물 걷기", photo: photos.chosenBank },
+  { name: "day", title: "하루", sub: "다리 건너 고군산군도까지", photo: photos.seonyudo },
+  { name: "overnight", title: "1박 2일", sub: "새만금 지나 섬과 원도심을 함께", photo: photos.seawall3 },
 ];
 
+// 먹고 자기는 아직 직접 가 본 곳이 없어 사진 없이 길잡이만 둡니다.
 const eats = [
-  { name: "eat-food", title: "식당" },
-  { name: "eat-cafe", title: "카페" },
-  { name: "eat-market", title: "시장" },
-  { name: "eat-stay", title: "숙소" },
+  { name: "food", title: "식당", sub: "가 본 곳부터 올립니다" },
+  { name: "cafe", title: "카페", sub: "원도심 · 은파" },
+  { name: "market", title: "시장", sub: "공설시장 · 수산물" },
+  { name: "stay", title: "숙소", sub: "원도심 · 고군산" },
 ];
 
 export default function HomeSections() {
@@ -63,7 +50,7 @@ export default function HomeSections() {
           {topAreas().map(a => (
             <li key={a.slug}>
               <a href={`/areas/${a.slug}`} className="item">
-                <Photo name={`area-${a.slug}`} label={a.name} />
+                <Pic photo={areaPhoto[a.slug]} label={a.name} />
                 <strong>{a.name}</strong>
                 <span>{childAreas(a.slug).map(c => c.name).join(" · ") || areaLine[a.slug]}</span>
               </a>
@@ -74,7 +61,7 @@ export default function HomeSections() {
 
       <section className="sec">
         <a href="/this-month" className="feature">
-          <Photo name="month" label={`${month}월의 군산`} ratio="21/9" />
+          <Pic photo={photos.seonyuSea} label={`${month}월의 군산`} ratio="21/9" />
           <div className="feature__text">
             <h2>{month}월의 군산</h2>
             <span>축제, 행사, 계절 풍경</span>
@@ -87,7 +74,7 @@ export default function HomeSections() {
         <ul className="grid">
           {courses.map(c => (
             <li key={c.name}><a href="/courses" className="item">
-              <Photo name={c.name} label={`${c.title} 코스`} />
+              <Pic photo={c.photo} label={`${c.title} 코스`} />
               <strong>{c.title}</strong><span>{c.sub}</span>
             </a></li>
           ))}
@@ -96,12 +83,9 @@ export default function HomeSections() {
 
       <section className="sec">
         <div className="sec-head"><h2>먹고 자기</h2><a className="more" href="/eat">전체 보기</a></div>
-        <ul className="grid grid--4">
+        <ul className="guide-list">
           {eats.map(e => (
-            <li key={e.name}><a href="/eat" className="item">
-              <Photo name={e.name} label={e.title} ratio="4/3" />
-              <strong>{e.title}</strong>
-            </a></li>
+            <li key={e.name}><a href="/eat"><strong>{e.title}</strong><span>{e.sub}</span></a></li>
           ))}
         </ul>
       </section>

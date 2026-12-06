@@ -1,6 +1,8 @@
 import { areas, childAreas, guideTopics, kindLabel, places, placesIn, relativeDay, reportsIn, topAreas, type Area } from "@/lib/data";
 import CheckedDate from "@/components/CheckedDate";
 import HomeSections from "@/components/home/HomeSections";
+import Pic, { Credit } from "@/components/Pic";
+import { areaHero, areaPhoto, placePhoto } from "@/lib/photos";
 
 type Props = { title: string; subtitle: string; area?: Area; photo?: string; photoSmall?: string };
 
@@ -10,8 +12,11 @@ function Photo({ label, src }: { label: string; src?: string }) {
     : <div className="ph ph--empty" role="img" aria-label={`${label} 사진 준비 중`} />;
 }
 
-export default function DestinationPage({ title, subtitle, area, photo, photoSmall }: Props) {
+export default function DestinationPage({ title, subtitle, area, photo: homePhoto, photoSmall: homeSmall }: Props) {
   const slug = area?.slug;
+  const heroPhoto = slug ? areaHero[slug] : undefined;
+  const photo = heroPhoto?.src ?? homePhoto;
+  const photoSmall = heroPhoto?.small ?? homeSmall;
   const parent = area?.parent ? areas.find(a => a.slug === area.parent) : undefined;
   const subAreas = slug ? childAreas(slug) : topAreas();
   const list = slug ? placesIn(slug) : places;
@@ -31,9 +36,10 @@ export default function DestinationPage({ title, subtitle, area, photo, photoSma
   const hero = (
     <>
       {/* 첫 화면: 화면 폭 전체를 사진 한 장이 채우고, 제목은 사진 위 왼쪽 아래에 얹습니다.
-          사진이 없으면 먹색 바탕만 깔립니다(직접 찍은 사진만 씁니다). */}
+          사진이 없으면 먹색 바탕만 깔립니다. 지역 사진은 출처를 오른쪽 아래에 밝힙니다. */}
       <section className={`hero${area ? "" : " hero--home"}${photo ? "" : " hero--empty"}`}>
-        {photo && <img className="hero__img" src={photo} srcSet={photoSmall ? `${photoSmall} 1000w, ${photo} 2000w` : undefined} sizes="100vw" alt={`${title} 풍경`} fetchPriority="high" />}
+        {photo && <img className="hero__img" src={photo} srcSet={photoSmall ? `${photoSmall} ${heroPhoto ? 800 : 1000}w, ${photo} ${heroPhoto ? 1800 : 2000}w` : undefined} sizes="100vw" alt={heroPhoto?.caption ?? `${title} 풍경`} fetchPriority="high" />}
+        {heroPhoto && <Credit photo={heroPhoto} className="hero__credit" />}
         <div className="wrap hero__text">
           {area && (
             <nav className="crumbs" aria-label="현재 위치">
@@ -90,7 +96,7 @@ export default function DestinationPage({ title, subtitle, area, photo, photoSma
                 {subAreas.map(a => (
                   <li key={a.slug}>
                     <a href={`/areas/${a.slug}`} className="item">
-                      <Photo label={a.name} />
+                      <Pic photo={areaPhoto[a.slug]} label={a.name} />
                       <strong>{a.name}</strong>
                       {(childAreas(a.slug).length > 0 || a.intro) && <span>{childAreas(a.slug).map(c => c.name).join(", ") || a.intro}</span>}
                     </a>
@@ -106,7 +112,7 @@ export default function DestinationPage({ title, subtitle, area, photo, photoSma
               <ul className="grid">
                 {sights.map((p, i) => (
                   <li key={p.slug}><a href={`/places/${p.slug}`} className="item">
-                    <Photo label={p.name} />
+                    <Pic photo={placePhoto[p.slug]} label={p.name} />
                     <strong><b>{i + 1}</b>{p.name}</strong><span>{p.intro}</span>
                   </a></li>
                 ))}

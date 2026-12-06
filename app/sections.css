@@ -59,3 +59,11 @@
 .section-page .facts{margin:0;border-top:1px solid var(--hair)}.section-page .facts div{display:grid;grid-template-columns:160px 1fr;gap:12px;padding:13px 0;border-bottom:1px solid var(--hair);font-size:15px}.section-page .facts dt{font-weight:700}.section-page .facts dd{margin:0;color:var(--sub)}
 .section-page .about a{color:#1d6e70;text-decoration:underline;text-underline-offset:3px}
 @media (max-width:560px){.section-page .facts div{grid-template-columns:1fr;gap:2px}}
+.place-photo{margin:0 0 22px}
+.place-photo img{display:block;width:100%;max-height:560px;aspect-ratio:16/9;object-fit:cover;border-radius:4px;background:#e6e7e8}
+.place-photo figcaption .credit{margin:8px 0 0;font-size:12.5px;color:var(--sub)}
+.place-photo figcaption a{text-decoration:underline;text-underline-offset:2px}
+.photo-credits{width:100%;border-collapse:collapse;font-size:14px}
+.photo-credits th,.photo-credits td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--hair);vertical-align:middle}
+.photo-credits img{width:96px;height:64px;object-fit:cover;border-radius:3px;display:block}
+.photo-credits a{text-decoration:underline;text-underline-offset:2px}
